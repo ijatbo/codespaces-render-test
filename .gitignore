@@ -1,0 +1,5 @@
+claude-animation-skills/
+.tmp/
+scene/.work/
+scene/*.mp4
+scene/*.jpg
