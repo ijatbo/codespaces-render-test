@@ -1,0 +1,30 @@
+name: render-benchmark
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: machine specs
+        run: |
+          nproc
+          free -h
+          df -h .
+      - name: setup
+        run: |
+          START=$(date +%s)
+          bash setup.sh
+          echo "SETUP_SECONDS=$(( $(date +%s) - START ))"
+      - name: render
+        run: bash render.sh
+      - name: upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-result
+          path: |
+            scene/roblox-codespaces-test.mp4
+            scene/roblox-codespaces-test.sheet.jpg
+          if-no-files-found: warn
